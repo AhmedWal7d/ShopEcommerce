@@ -21,10 +21,12 @@ const sortLabels: Record<Sort, string> = {
 export default function ShopClient({
   initialQuery,
   initialCat,
+  initialSub,
   initialSort,
 }: {
   initialQuery: string
   initialCat: string
+  initialSub: string
   initialSort: string
 }) {
   const hydrated = useHydrated()
@@ -33,7 +35,7 @@ export default function ShopClient({
 
   const [q, setQ] = useState(initialQuery)
   const [cat, setCat] = useState(initialCat === 'women' || initialCat === 'men' ? initialCat : 'all')
-  const [sub, setSub] = useState('all')
+  const [sub, setSub] = useState(initialSub || 'all')
   const [sort, setSort] = useState<Sort>((initialSort as Sort) in sortLabels ? (initialSort as Sort) : 'featured')
 
   const subOptions = useMemo(() => {

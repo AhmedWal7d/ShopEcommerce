@@ -31,7 +31,7 @@ export default function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[10px] border border-line bg-surface">
+    <article className="lift group relative flex flex-col overflow-hidden rounded-[10px] border border-line bg-surface">
       <Link href={`/product/${product.slug}`} className="relative block aspect-[3/4] overflow-hidden bg-sand">
         <Image
           src={product.images[0]}

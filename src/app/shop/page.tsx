@@ -9,8 +9,15 @@ export const metadata: Metadata = {
 export default async function ShopPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; cat?: string; sort?: string }>
+  searchParams: Promise<{ q?: string; cat?: string; sort?: string; sub?: string }>
 }) {
   const sp = await searchParams
-  return <ShopClient initialQuery={sp.q ?? ''} initialCat={sp.cat ?? 'all'} initialSort={sp.sort ?? 'featured'} />
+  return (
+    <ShopClient
+      initialQuery={sp.q ?? ''}
+      initialCat={sp.cat ?? 'all'}
+      initialSub={sp.sub ?? 'all'}
+      initialSort={sp.sort ?? 'featured'}
+    />
+  )
 }
