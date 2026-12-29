@@ -1,10 +1,7 @@
-// next.config.js
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from 'next'
 
-  images: {
-    domains: ['ecommerce.routemisr.com'],
-  },
-};
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+}
 
-module.exports = nextConfig;
+export default nextConfig
