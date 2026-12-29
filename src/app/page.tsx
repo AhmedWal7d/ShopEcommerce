@@ -14,9 +14,17 @@ const ratingsTotal = products.reduce((n, p) => n + p.ratingCount, 0)
 
 export default function Home() {
   const bestSellers = [...products].sort((a, b) => b.sold - a.sold).slice(0, 8)
-  const newArrivals = [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 4)
   const women = products.filter((p) => p.cat === 'women').slice(0, 4)
   const men = products.filter((p) => p.cat === 'men').slice(0, 4)
+  const shown = new Set([...bestSellers.map((p) => p.slug), ...women.map((p) => p.slug), ...men.map((p) => p.slug)])
+  const newArrivals: typeof products = []
+  const usedSub = new Set<string>()
+  for (const p of [...products].sort((a, b) => b.createdAt.localeCompare(a.createdAt))) {
+    if (shown.has(p.slug) || usedSub.has(p.sub)) continue
+    usedSub.add(p.sub)
+    newArrivals.push(p)
+    if (newArrivals.length === 4) break
+  }
 
   const hero = bySlug('dobby-shirt')
   const heroSlides = [bySlug('dobby-shirt'), bySlug('leather-look-coat'), bySlug('navy-knit-sweater')]
@@ -121,8 +129,8 @@ export default function Home() {
                 sizes="(max-width: 640px) 100vw, 50vw"
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <div className="relative z-10 w-full bg-gradient-to-t from-black/55 via-black/10 to-transparent p-5 pt-16 text-white">
-                <p className="text-[20px] font-semibold">{label}</p>
+              <div className="relative z-10 w-full bg-gradient-to-t from-black/70 via-black/25 to-transparent p-5 pt-20 text-white">
+                <p className="text-[22px] font-semibold">{label}</p>
                 <p className="mt-1 text-[13px] text-white/85">{text}</p>
               </div>
             </Link>

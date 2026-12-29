@@ -70,7 +70,7 @@ export default function HeroSlider({ slides }: { slides: Product[] }) {
         <span className="text-accent">→</span>
       </Link>
 
-      <div className="absolute bottom-4 left-4 flex gap-1.5 sm:bottom-5">
+      <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full bg-white/75 px-2 py-1.5 backdrop-blur">
         {slides.map((p, i) => (
           <button
             key={p.slug}
@@ -78,7 +78,7 @@ export default function HeroSlider({ slides }: { slides: Product[] }) {
             aria-label={`الصورة ${i + 1}`}
             aria-current={i === index}
             className={`h-1.5 rounded-full transition-all ${
-              i === index ? 'w-6 bg-accent' : 'w-1.5 bg-white/80 hover:bg-white'
+              i === index ? 'w-6 bg-ink' : 'w-1.5 bg-ink/30 hover:bg-ink/60'
             }`}
           />
         ))}
